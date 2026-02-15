@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Valentine's Week 2026 - Love Magic</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Arial', sans-serif; 
+            min-height: 100vh; 
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f1948a, #ec7063);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: rgba(255,255,255,0.8);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .page { 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative; 
+            z-index: 2;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            font-size: 2.5em; 
+            background: linear-gradient(45deg, #ff1744, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255,107,157,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255,107,157,0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        input, select {
+            width: 250px;
+            padding: 15px;
+            margin: 12px;
+            border: 3px solid #ff9ec1;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff1744;
+            box-shadow: 0 0 20px rgba(255,23,68,0.3);
+            transform: scale(1.02);
+        }
+
+        .result {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border: 3px solid #ff6b9d;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            font-size: 1.3em;
+            font-weight: bold;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #ff6b9d;
+            border: 2px solid #ff6b9d;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn:hover { background: #ff6b9d; color: white; }
+
+        .gift-ideas {
+            list-style: none;
+            padding: 0;
+        }
+
+        .gift-ideas li {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 5px solid #ff9800;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gift-ideas li:hover {
+            transform: translateX(10px);
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 600px) {
+            .container { margin: 20px; padding: 30px 20px; }
+            h1 { font-size: 2em; }
+            input, select { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Page 1: Welcome -->
+    <div id="welcomePage" class="page">
+        <div class="container">
+            <h1>💖 Love Magic 2026 💖</h1>
+            <p style="font-size: 1.3em; color: #666; margin-bottom: 40px;">
+                Discover your Valentine's Week destiny!
+            </p>
+            <p style="font-size: 1.1em; margin-bottom: 50px; color: #888;">
+                Today: <strong id="dayName">Slap Day</strong> (Feb 15)
+            </p>
+            <button class="btn" onclick="showSinglePage()">😊 I'm Single</button>
+            <button class="btn" onclick="showTakenPage()">💑 I'm Taken</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Single User -->
+    <div id="singlePage" class="page hidden">
+        <button class="back-btn" onclick="showWelcomePage()">← Back</button>
+        <div class="container">
+            <h1>🔮 Future Love Predictor</h1>
+            <p style="color: #666; margin-bottom: 30px;">Find your destined partner...</p>
+            
+            <input type="text" id="userName" placeholder="Your Full Name">
+            <select id="userGender">
+                <option value="">Select Gender</option>
+                <option value="male">👨 Male</option>
+                <option value="female">👩 Female</option>
+            </select>
+            <br>
+            <button class="btn" onclick="predictPartner()" style="width: 250px; font-size: 1.1em;">✨ Predict My Future</button>
+            <div id="partnerResult" class="result hidden"></div>
+            
+            <div style="margin-top: 40px;">
+                <h3>🎁 Today's Single Gift Ideas</h3>
+                <ul class="gift-ideas" id="todayIdeas">
+                    <li>🌟 Self-care spa kit at home</li>
+                    <li>🎶 Create breakup playlist</li>
+                    <li>🍫 Treat yourself to chocolates</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Taken User -->
+    <div id="takenPage" class="page hidden">
+        <button class="back-btn" onclick="showWelcomePage()">← Back</button>
+        <div class="container">
+            <h1>💔 Love Future Scanner</h1>
+            <p style="color: #666; margin-bottom: 30px;">Scan your relationship destiny...</p>
+            
+            <input type="text" id="name1" placeholder="Your Name">
+            <input type="text" id="name2" placeholder="Partner's Name">
+            <br>
+            <button class="btn" onclick="predictLove()" style="width: 250px; font-size: 1.1em;">🔍 Scan Our Future</button>
+            <div id="loveResult" class="result hidden"></div>
+            
+            <div style="margin-top: 40px;">
+                <h3>🎁 Today's Couple Gift Ideas</h3>
+                <ul class="gift-ideas" id="coupleIdeas">
+                    <li>💌 Write forgiveness letters</li>
+                    <li>🌹 Rose with apology note</li>
+                    <li>🍽️ Honest dinner conversation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated hearts
+        function createHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            for(let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💖','💕','💗','💝'][Math.floor(Math.random()*4)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        const femaleNames = ['Priya', 'Ananya', 'Neha', 'Aarohi', 'Sophia', 'Aisha', 'Riya', 'Kavya', 'Lara', 'Emma'];
+        const maleNames = ['Rahul', 'Aryan', 'Arjun', 'Rohan', 'Aarav', 'Neil', 'Karan', 'Vikram', 'Aditya', 'Jack'];
+        const events = ['college cultural fest during Holi', 'rainy evening at beach', 'coding hackathon', 'family wedding', 'bookstore meet-cute', 'music concert'];
+        const suspiciousEvents = [
+            'Secret trip planned for March... but who pays? 💸',
+            'Jealousy over friend\'s wedding invite in April 👀',
+            'Passionate makeup after small fight in May 🔥',
+            'Surprise that changes everything in June... 🎁',
+            'Deep conversation reveals hidden truth in July 💭'
+        ];
+
+        function showWelcomePage() {
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('singlePage').classList.add('hidden');
+            document.getElementById('takenPage').classList.add('hidden');
+            document.querySelectorAll('.result').forEach(r => r.classList.add('hidden'));
+        }
+
+        function showSinglePage() {
+            document.getElementById('welcomePage').classList.add('hidden');
+            document.getElementById('singlePage').classList.remove('hidden');
+            document.getElementById('takenPage').classList.add('hidden');
+        }
+
+        function showTakenPage() {
+            document.getElementById('welcomePage').classList.add('hidden');
+            document.getElementById('singlePage').classList.add('hidden');
+            document.getElementById('takenPage').classList.remove('hidden');
+        }
+
+        function predictPartner() {
+            const name = document.getElementById('userName').value.trim();
+            const gender = document.getElementById('userGender').value;
+            if (!name || !gender) {
+                alert('Please enter your name and select gender! 💕');
+                return;
+            }
+            const namesPool = gender === 'male' ? femaleNames : maleNames;
+            const partnerName = namesPool[Math.floor(Math.random() * namesPool.length)];
+            const event = events[Math.floor(Math.random() * events.length)];
+            document.getElementById('partnerResult').innerHTML = 
+                `✨ <strong>${name}</strong>, destiny reveals:<br>
+                Your partner: <span style="color: #e91e63; font-size: 1.5em;">${partnerName}</span> 💖<br>
+                You'll meet at: <em>${event}</em>`;
+            document.getElementById('partnerResult').classList.remove('hidden');
+        }
+
+        function predictLove() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+            if (!name1 || !name2) {
+                alert('Please enter both names! 💕');
+                return;
+            }
+            const loveLetters = 'love'.split('');
+            let score = 0;
+            [name1, name2].forEach(n => {
+                n.toLowerCase().split('').forEach(char => {
+                    if (loveLetters.includes(char)) score++;
+                });
+            });
+            score = Math.min(100, score * 8 + Math.floor(Math.random() * 30));
+            const hearts = '💖💕💗💘💝💟'.slice(0, Math.floor(score / 15));
+            const event = suspiciousEvents[Math.floor(Math.random() * suspiciousEvents.length)];
+            document.getElementById('loveResult').innerHTML = 
+                `💑 <strong>${name1}</strong> & <strong>${name2}</strong><br>
+                Love Score: <span style="color: #e91e63;">${score}%</span> ${hearts}<br>
+                <small style="color: #666; font-style: italic;">${event}</small>`;
+            document.getElementById('loveResult').classList.remove('hidden');
+        }
+
+        // Initialize
+        createHearts();
+        document.getElementById('dayName').textContent = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            month: 'short', 
+            day: 'numeric' 
+        }) + ' - Slap Day';
+    </script>
+</body>
+</html>
